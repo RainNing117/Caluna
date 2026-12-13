@@ -1,5 +1,8 @@
 # Caluna · 日历与天气
 
+[!CAUTION]
+本项目包括Readme.md完全由DeepSeek v4.1 Flash开发。仓库所有者仅负责测试Bug和指导AI编程。如您不信赖AI编程，请考虑使用其他软件。
+
 Caluna 是一个 Windows 11 风格的桌面日历应用，把公历、农历、节假日与实时天气放在同一个界面里。界面基于 WPF 与 iNKORE UI（Fluent/WinUI 外观），日历、农历、节假日与天气解析全部由本地代码实现，默认使用 Mica 标题栏与圆角卡片。
 
 ![月视图](docs/preview.png)
