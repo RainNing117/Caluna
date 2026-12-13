@@ -1,0 +1,22 @@
+## 构建产物
+bin/
+obj/
+
+## IDE
+.vs/
+*.user
+*.suo
+
+## 本地临时目录
+.tmp/
+.tmp_src/
+.tmp_restore.log
+.dotnet/
+.probe/
+
+## 探测/分析产物
+types.txt
+members.txt
+members2.txt
+api*.txt
+glyphs.png

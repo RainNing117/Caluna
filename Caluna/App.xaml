@@ -1,0 +1,17 @@
+<Application x:Class="Caluna.Desktop.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ui:ThemeResources />
+                <ui:XamlControlsResources />
+                <ResourceDictionary Source="Styles/Common.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- 颜色画刷在运行时由 ThemeService 写入（Caluna.Brush.* 动态资源）。 -->
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

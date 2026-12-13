@@ -1,0 +1,161 @@
+﻿<UserControl x:Class="Caluna.Desktop.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="24,8,24,32" MaxWidth="920" HorizontalAlignment="Stretch">
+            <TextBlock Text="设置" Style="{StaticResource PageTitle}" />
+            <TextBlock Text="修改后立即生效" Style="{StaticResource PageSubtitle}"
+                       Margin="0,4,0,20" />
+
+            <ui:SettingsExpander Header="外观" Description="主题模式与强调色"
+                                 Margin="0,0,0,12">
+                <ui:SettingsExpander.HeaderIcon>
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE790;" FontSize="16" />
+                </ui:SettingsExpander.HeaderIcon>
+                <ui:SettingsExpander.Items>
+                    <ui:SettingsCard Header="跟随系统" Description="开启后，深浅色跟随系统设置">
+                        <ui:ToggleSwitch OnContent="开启" OffContent="关闭"
+                                         IsOn="{Binding IsThemeSystem, Mode=OneWay}"
+                                         Toggled="OnFollowSystemToggled" />
+                    </ui:SettingsCard>
+                    <ui:SettingsCard Header="浅色 / 深色" Description="关闭“跟随系统”后可以手动选择"
+                                     Visibility="{Binding IsThemeSystem, Converter={StaticResource InverseBoolToVisible}}">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton Content="浅色" GroupName="ThemeMode" Tag="Light" Click="OnThemeRadioClick" Margin="0,0,18,0"
+                                         IsChecked="{Binding IsThemeLight, Mode=OneWay}"
+                                         Command="{Binding SetThemeCommand}" CommandParameter="Light" />
+                            <RadioButton Content="深色" GroupName="ThemeMode" Tag="Dark" Click="OnThemeRadioClick"
+                                         IsChecked="{Binding IsThemeDark, Mode=OneWay}"
+                                         Command="{Binding SetThemeCommand}" CommandParameter="Dark" />
+                        </StackPanel>
+                    </ui:SettingsCard>
+                    <ui:SettingsCard Header="主题色" Description="跟随系统强调色，或自选颜色">
+                        <ui:DropDownButton ToolTip="选择主题色来源" Click="OnAccentMenuClick">
+                            <ui:DropDownButton.Content>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="16" Height="16" CornerRadius="4" Margin="0,0,8,0"
+                                            VerticalAlignment="Center"
+                                            Background="{Binding AccentPreviewBrush}" />
+                                    <TextBlock Text="{Binding AccentSummaryText}" VerticalAlignment="Center" FontSize="12.5" />
+                                </StackPanel>
+                            </ui:DropDownButton.Content>
+                            <ui:DropDownButton.Flyout>
+                                <ui:Flyout>
+                                    <StackPanel MinWidth="180">
+                                        <Button Content="跟随系统" Style="{StaticResource TextActionButton}"
+                                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                                Command="{Binding SetAccentModeCommand}" CommandParameter="System" />
+                                        <Button Content="自选颜色…" Style="{StaticResource TextActionButton}"
+                                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,4,0,0"
+                                                Command="{Binding PickAccentColorCommand}" />
+                                    </StackPanel>
+                                </ui:Flyout>
+                            </ui:DropDownButton.Flyout>
+                        </ui:DropDownButton>
+                    </ui:SettingsCard>
+                </ui:SettingsExpander.Items>
+            </ui:SettingsExpander>
+
+            <ui:SettingsExpander Header="日历" Description="每周起始日与农历显示"
+                                 Margin="0,0,0,12">
+                <ui:SettingsExpander.HeaderIcon>
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE787;" FontSize="16" />
+                </ui:SettingsExpander.HeaderIcon>
+                <ui:SettingsExpander.Items>
+                    <ui:SettingsCard Header="每周第一天" Description="决定日历表头与月视图的起始列">
+                        <ComboBox Width="150" SelectedIndex="{Binding FirstDayIndex, Mode=TwoWay}">
+                            <ComboBoxItem Content="周一" />
+                            <ComboBoxItem Content="周日" />
+                        </ComboBox>
+                    </ui:SettingsCard>
+                    <ui:SettingsCard Header="显示农历" Description="在日期下方显示农历日期与节气">
+                        <ui:ToggleSwitch IsOn="{Binding ShowLunar, Mode=TwoWay}" OnContent="显示" OffContent="隐藏" />
+                    </ui:SettingsCard>
+                </ui:SettingsExpander.Items>
+            </ui:SettingsExpander>
+
+            <ui:SettingsExpander Header="天气" Description="单位、刷新频率与位置"
+                                 Margin="0,0,0,12">
+                <ui:SettingsExpander.HeaderIcon>
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE706;" FontSize="16" />
+                </ui:SettingsExpander.HeaderIcon>
+                <ui:SettingsExpander.Items>
+                    <ui:SettingsCard Header="温度单位" Description="摄氏度或华氏度">
+                        <ComboBox Width="150" SelectedIndex="{Binding UnitIndex, Mode=TwoWay}">
+                            <ComboBoxItem Content="摄氏度 °C" />
+                            <ComboBoxItem Content="华氏度 °F" />
+                        </ComboBox>
+                    </ui:SettingsCard>
+                    <ui:SettingsCard Header="自动刷新" Description="天气数据在后台自动更新的时间间隔">
+                        <ComboBox Width="150" SelectedIndex="{Binding RefreshIndex, Mode=TwoWay}">
+                            <ComboBoxItem Content="每 15 分钟" />
+                            <ComboBoxItem Content="每 30 分钟" />
+                            <ComboBoxItem Content="每 60 分钟" />
+                            <ComboBoxItem Content="不自动刷新" />
+                        </ComboBox>
+                    </ui:SettingsCard>
+                    <ui:SettingsCard Header="当前位置" Description="使用定位服务获取所在城市并刷新天气">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Weather.Location.DisplayName}" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource Caluna.Brush.TextSecondary}" FontSize="12.5" />
+                            <Button Content="重新定位" Style="{StaticResource TextActionButton}" Margin="10,0,0,0"
+                                    Command="{Binding Weather.UseCurrentLocationCommand}" />
+                        </StackPanel>
+                    </ui:SettingsCard>
+                    <ui:SettingsCard Header="手动选择城市" Description="搜索城市名称，从结果中挑选并应用">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Weather.Location.DisplayName}" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource Caluna.Brush.TextSecondary}" FontSize="12.5" />
+                            <Button Content="搜索城市…" Style="{StaticResource TextActionButton}" Margin="10,0,0,0"
+                                    Command="{Binding SearchCityCommand}" />
+                        </StackPanel>
+                    </ui:SettingsCard>
+                    <ui:SettingsCard Header="自定义坐标" Description="纬度范围 -90~90，经度范围 -180~180">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox Width="100" Text="{Binding LatitudeText, UpdateSourceTrigger=PropertyChanged}"
+                                         VerticalContentAlignment="Center" />
+                                <TextBox Width="100" Margin="8,0,0,0"
+                                         Text="{Binding LongitudeText, UpdateSourceTrigger=PropertyChanged}"
+                                         VerticalContentAlignment="Center" />
+                                <Button Content="应用" Style="{StaticResource TextActionButton}" Margin="8,0,0,0"
+                                        Command="{Binding ApplyCoordinatesCommand}" />
+                                <Button Content="刷新天气" Style="{StaticResource TextActionButton}" Margin="6,0,0,0"
+                                        Command="{Binding RefreshWeatherCommand}" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding CoordinateError}" FontSize="11.5" Margin="0,6,0,0"
+                                       Foreground="{DynamicResource Caluna.Brush.Danger}"
+                                       Visibility="{Binding HasCoordinateError, Converter={StaticResource BoolToVisible}}" />
+                        </StackPanel>
+                    </ui:SettingsCard>
+                </ui:SettingsExpander.Items>
+            </ui:SettingsExpander>
+
+            <ui:SettingsExpander Header="关于" Description="版本信息与默认值">
+                <ui:SettingsExpander.HeaderIcon>
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE946;" FontSize="16" />
+                </ui:SettingsExpander.HeaderIcon>
+                <ui:SettingsExpander.Items>
+                    <ui:SettingsCard Header="版本" Description="本地构建版本">
+                        <TextBlock Text="{Binding VersionText}" VerticalAlignment="Center" FontSize="12.5"
+                                   Foreground="{DynamicResource Caluna.Brush.TextSecondary}" />
+                    </ui:SettingsCard>
+                    <ui:SettingsCard Header="数据来源" Description="农历与节假日已内置于应用，无需网络">
+                        <TextBlock Text="{Binding DataSourceText}" VerticalAlignment="Center" FontSize="12"
+                                   TextWrapping="Wrap" MaxWidth="360"
+                                   Foreground="{DynamicResource Caluna.Brush.TextSecondary}" />
+                    </ui:SettingsCard>
+                    <ui:SettingsCard Header="恢复默认设置" Description="将主题、日历与天气设置恢复初始值">
+                        <Button Content="恢复默认" Style="{StaticResource TextActionButton}"
+                                Command="{Binding ResetCommand}" />
+                    </ui:SettingsCard>
+                </ui:SettingsExpander.Items>
+            </ui:SettingsExpander>
+
+            <ui:InfoBar Margin="0,8,0,0" IsOpen="{Binding HasStatus}" Title="设置"
+                        Message="{Binding StatusMessage}" IsClosable="False"
+                        Severity="{Binding StatusSeverity}" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

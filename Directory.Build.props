@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <!--
+      Keep the build self contained: no shared compiler server / build server processes are used,
+      so `dotnet build` behaves identically in restricted (sandboxed, offline) environments.
+    -->
+    <UseSharedCompilation>false</UseSharedCompilation>
+    <LangVersion>latest</LangVersion>
+    <Company>Caluna</Company>
+    <Product>Caluna</Product>
+    <Version>1.0.0</Version>
+    <NeutralLanguage>zh-Hans</NeutralLanguage>
+    <SatelliteResourceLanguages>en;zh-Hans</SatelliteResourceLanguages>
+  </PropertyGroup>
+</Project>

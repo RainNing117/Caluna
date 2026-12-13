@@ -1,0 +1,53 @@
+<Window x:Class="Caluna.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern"
+        mc:Ignorable="d"
+        Title="Caluna"
+        Width="1200" Height="780"
+        MinWidth="1000" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource Caluna.Brush.AppChrome}"
+        ui:WindowHelper.UseModernWindowStyle="True"
+        ui:WindowHelper.SystemBackdropType="Mica">
+
+    <ui:NavigationView x:Name="Navigation"
+                       IsSettingsVisible="False"
+                       IsBackButtonVisible="Collapsed"
+                       IsPaneToggleButtonVisible="False"
+                       PaneDisplayMode="Left"
+                       OpenPaneLength="196"
+                       CompactPaneLength="48"
+                       AlwaysShowHeader="False"
+                       Background="Transparent"
+                       SelectionChanged="OnNavigationSelectionChanged">
+        <ui:NavigationView.PaneHeader>
+            <StackPanel Orientation="Horizontal" Margin="2,14,0,10">
+                <TextBlock Text="Caluna" Margin="9,0,0,0" VerticalAlignment="Center" FontSize="12.5"
+                           FontWeight="SemiBold" Foreground="{DynamicResource Caluna.Brush.TextPrimary}" />
+            </StackPanel>
+        </ui:NavigationView.PaneHeader>
+
+        <ui:NavigationView.MenuItems>
+            <ui:NavigationViewItem x:Name="CalendarItem" Content="日历" Tag="calendar">
+                <ui:NavigationViewItem.Icon>
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE787;" FontSize="16" />
+                </ui:NavigationViewItem.Icon>
+            </ui:NavigationViewItem>
+            <ui:NavigationViewItem x:Name="WeatherItem" Content="天气" Tag="weather">
+                <ui:NavigationViewItem.Icon>
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE706;" FontSize="16" />
+                </ui:NavigationViewItem.Icon>
+            </ui:NavigationViewItem>
+            <ui:NavigationViewItem x:Name="SettingsItem" Content="设置" Tag="settings">
+                <ui:NavigationViewItem.Icon>
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE713;" FontSize="16" />
+                </ui:NavigationViewItem.Icon>
+            </ui:NavigationViewItem>
+        </ui:NavigationView.MenuItems>
+
+        <Grid x:Name="PageHost" />
+    </ui:NavigationView>
+</Window>

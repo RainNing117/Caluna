@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Caluna.Core/Caluna.Core.csproj" />
+  <Project Path="Caluna/Caluna.Desktop.csproj" />
+  <Project Path="Caluna.Tests/Caluna.Tests.csproj" />
+</Solution>

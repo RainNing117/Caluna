@@ -1,0 +1,69 @@
+<UserControl x:Class="Caluna.Desktop.Views.CitySearchView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern"
+             MinWidth="420" MinHeight="360">
+    <Grid Margin="0,4,0,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="QueryBox" Grid.Column="0" Height="34" VerticalContentAlignment="Center"
+                     Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}"
+                     KeyDown="OnQueryKeyDown" />
+            <Button Grid.Column="1" Content="搜索" Style="{StaticResource TextActionButton}" Margin="8,0,0,0"
+                    Command="{Binding SearchCommand}" />
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="0,10,0,0">
+            <ListBox x:Name="ResultList" BorderThickness="0" Background="Transparent"
+                     ItemsSource="{Binding Results}" SelectedItem="{Binding SelectedCandidate, Mode=TwoWay}"
+                     MouseDoubleClick="OnResultDoubleClick"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Padding" Value="10,8" />
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="Margin" Value="0,0,0,2" />
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{Binding DisplayName}" FontSize="13.5"
+                                           Foreground="{DynamicResource Caluna.Brush.TextPrimary}" />
+                                <TextBlock Text="{Binding Coordinates}" FontSize="11.5"
+                                           Foreground="{DynamicResource Caluna.Brush.TextTertiary}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" Text="双击切换" VerticalAlignment="Center" FontSize="11"
+                                       Margin="8,0,0,0" Foreground="{DynamicResource Caluna.Brush.TextTertiary}" />
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
+                        Visibility="{Binding HasResults, Converter={StaticResource InverseBoolToVisible}}">
+                <ui:ProgressRing Width="22" Height="22" IsActive="{Binding IsSearching}" Margin="0,0,0,10" />
+                <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap" MaxWidth="360" TextAlignment="Center"
+                           FontSize="12.5" Foreground="{DynamicResource Caluna.Brush.TextSecondary}" />
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Grid.Row="2" Text="{Binding StatusText}" TextWrapping="Wrap" Margin="0,8,0,0" FontSize="11.5"
+                   Visibility="{Binding HasResults, Converter={StaticResource BoolToVisible}}"
+                   Foreground="{DynamicResource Caluna.Brush.TextTertiary}" />
+    </Grid>
+</UserControl>
