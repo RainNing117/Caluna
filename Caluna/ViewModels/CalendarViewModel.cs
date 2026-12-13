@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.Globalization;
 using Caluna.Core.Calendar;
 using Caluna.Core.Models;
@@ -611,14 +611,16 @@ public sealed partial class CalendarViewModel : ObservableObject, IDisposable
         DaySunriseText = string.IsNullOrWhiteSpace(info.SunriseText) ? "—" : info.SunriseText;
         DaySunsetText = string.IsNullOrWhiteSpace(info.SunsetText) ? "—" : info.SunsetText;
         DayWeatherKind = info.Kind;
-        DayWeatherNote = info.HasHourly ? "今天剩余时段的逐小时预报" : "该日期没有逐小时预报";
 
         HourlyRows.Clear();
         var today = DateOnly.FromDateTime(DateTime.Now);
         var isToday = SelectedDate == today;
-        var rows = isToday
-            ? _weather.GetHourlyRows(SelectedDate)
-            : Array.Empty<HourRow>();
+        var rows = _weather.GetHourlyRows(SelectedDate);
+        DayWeatherNote = isToday
+            ? "今天剩余时段的逐小时预报"
+            : info.HasHourly
+                ? "该日期的逐小时预报（接口覆盖今天与明天）"
+                : "该日期没有逐小时预报";
 
         var byHour = new Dictionary<int, HourRow>();
         foreach (var row in rows)
@@ -650,7 +652,7 @@ public sealed partial class CalendarViewModel : ObservableObject, IDisposable
             });
         }
 
-        ShowHourlyInfoBar = !isToday;
+        ShowHourlyInfoBar = rows.Count == 0;
     }
 
     /// <summary>按天移动选中日期（键盘方向键）。</summary>
